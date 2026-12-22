@@ -6,17 +6,17 @@
 , xdotool
 , libGL
 , freetype
-, libz
+, zlib
 , libusb1
 , e2fsprogs
 , fontconfig
 , libgpg-error
-, cnVersion ? false
+, useCN ? false
 }:
 
 let
-  version = if cnVersion then "15.0.0.C159" else "15.0.0.181";
-  src = if cnVersion then fetchurl {
+  version = if useCN then "15.0.0.C159" else "15.0.0.181";
+  src = if useCN then fetchurl {
     url = "https://driver.huion.cn/Driver/Linux/HuionTablet_LinuxDriver_v${version}.x86_64.tar.xz";
     hash = "sha256-iAcUBJxgQ5d35aROIxVJ2Dx/9nf70DBSwNYpmterpFo=";
     curlOptsList = [ "-H" "User-Agent: Mozilla/5.0" "-H" "Referer: https://www.huion.cn/" ];
@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
     xdotool
     libGL
     freetype
-    libz
+    zlib
     libusb1
     e2fsprogs
     fontconfig

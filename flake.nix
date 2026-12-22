@@ -28,7 +28,7 @@
         in
         {
           huionDriver = pkgs.callPackage ./package.nix { };
-          huionDriverCN = pkgs.callPackage ./package.nix { cnVersion = true; };
+          huionDriverCN = pkgs.callPackage ./package.nix { useCN = true; };
           default = self.packages.${system}.huionDriver;
         }
       );
